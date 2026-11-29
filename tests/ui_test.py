@@ -96,6 +96,14 @@ with sync_playwright() as p:
         shot(pg, f"d-{tab}")
     for h in ["#/home", "#/standings", "#/rankings", "#/team/Wisconsin", "#/records", "#/history", "#/coaches", "#/offseason"]:
         visit(pg, h, "e-" + h.strip("#/").replace("/", "-"))
+    t = visit(pg, "#/offseason")
+    assert "Class rankings" in t and "Transfer portal" in t, "recruiting on the offseason page"
+    pg.click('[data-hire]'); pg.wait_for_selector("dialog[open] .short-list .cand")
+    assert pg.locator("dialog[open] .short-list .cand").count() >= 3, "the search committee's shortlist"
+    shot(pg, "e-shortlist"); pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+    visit(pg, "#/rankings"); pg.click('[data-tab="kpi"]'); pg.wait_for_timeout(250)
+    assert "Kevin Pauga" in pg.locator("#app").inner_text(), "the KPI tab"
+    shot(pg, "e-kpi")
     t = visit(pg, "#/records")
     assert "Most goals in a game" in t and "shootout" not in t.lower()
 

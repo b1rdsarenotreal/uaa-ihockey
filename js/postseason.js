@@ -2,7 +2,7 @@
 // field, for conferences with at least `aqMin` teams),
 // then a national tournament whose shape comes from the season's settings.
 // Every round is one game, played to a finish (20-minute sudden-death overtimes).
-//   - regions: `regionals` brackets of `perRegional` teams (2 to 8), single
+//   - regions: `regionals` brackets of `perRegional` teams (2 to 16), single
 //     elimination; teams carry a seed inside their region (1 to
 //     perRegional). With `homeSites` every game is at the higher seed's
 //     field (or only the first `campusRounds`, the rest at a neutral site
@@ -17,11 +17,11 @@
 // supers and mcws. The format is locked into the season when the field is
 // announced.
 
-import { blankGame, DAY_ORDER } from './schedule.js?v=20261203201331';
-import { sameConf, records, rpi, rating, indexName, usesNpi, confStandings, conferences, isFinal, winnerOf, loserOf, isTie, resultFor, regularSeasonDone, regSeasonChamp, regSeasonChamps, quadrants, kpi, usesKpi } from './standings.js?v=20261203201331';
-import { generatePoll } from './polls.js?v=20261203201331';
-import { hashStr } from './util.js?v=20261203201331';
-import { resolveRef as cbResolve, condState as cbCond, bracketChampion as cbChampion, BYE as CB_BYE, refText as cbRefText } from './custom-bracket.js?v=20261203201331';
+import { blankGame, DAY_ORDER } from './schedule.js?v=20261204232705';
+import { sameConf, records, rpi, rating, indexName, usesNpi, confStandings, conferences, isFinal, winnerOf, loserOf, isTie, resultFor, regularSeasonDone, regSeasonChamp, regSeasonChamps, quadrants, kpi, usesKpi } from './standings.js?v=20261204232705';
+import { generatePoll } from './polls.js?v=20261204232705';
+import { hashStr } from './util.js?v=20261204232705';
+import { resolveRef as cbResolve, condState as cbCond, bracketChampion as cbChampion, BYE as CB_BYE, refText as cbRefText } from './custom-bracket.js?v=20261204232705';
 
 // ---------- tournament format ----------
 
@@ -75,7 +75,7 @@ export function ncaaProblems(cfg, teamCount) {
   }
   if (![4, 8].includes(cfg.wsSize)) out.push('The Frozen Four must have 4 or 8 teams.');
   if (cfg.regionals !== cfg.wsSize && cfg.regionals !== cfg.wsSize * 2) out.push(`With ${cfg.wsSize} teams at the finals there must be ${cfg.wsSize} regions (winners go straight to the Frozen Four) or ${cfg.wsSize * 2} (winners meet in super regionals).`);
-  if (!(cfg.perRegional >= 2 && cfg.perRegional <= 8)) out.push('Each region needs 2 to 8 teams.');
+  if (!(cfg.perRegional >= 2 && cfg.perRegional <= 16)) out.push('Each region needs 2 to 16 teams.');
   if (fieldSize(cfg) > teamCount) out.push(`That's ${fieldSize(cfg)} teams, but there are only ${teamCount} teams.`);
   return out;
 }
